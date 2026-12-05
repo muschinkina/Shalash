@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1 {
+  margin: 0;
+}
+
+body {
+  background-color: white;
+}
+
+body,
+.intro,
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6944vw;
+}
+
+picture,
+img,
+.artwork {
+  display: block;
+}
+
+picture img,
+.artwork,
+.ball img {
+  width: 100%;
+}
+
+.artwork {
+  height: auto;
+}
+
+.phone-art {
+  display: none;
+}
+
+.svg-library {
+  position: absolute;
+}
+
+.row {
+  display: flex;
+  gap: 0.6944vw;
+}
+
+.row > * {
+  min-width: 0;
+}
+
+.forest,
+.zipline,
+.swing,
+.bonfire {
+  background-color: #1a7bfe;
+}
+
+.travelers {
+  background-color: #f1b820;
+}
+
+.portrait {
+  flex: 1;
+}
+
+.portrait-one,
+.paper,
+.bracelet {
+  background-color: #ff5175;
+}
+
+.portrait-two {
+  background-color: #1ac527;
+}
+
+.portrait-three {
+  background-color: #fd4403;
+}
+
+.pencils,
+.camp-map {
+  background-color: #87d433;
+}
+
+.pencils {
+  flex: 144 1 0;
+}
+
+.paper {
+  flex: 142 1 0;
+}
+
+.title,
+.equipment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.title {
+  height: 10.9375vw;
+  gap: 3.4722vw;
+}
+
+.title img {
+  width: 18.0039vw;
+  flex-shrink: 0;
+}
+
+.equipment {
+  height: 41.875vw;
+  gap: 0.0694vw;
+}
+
+.equipment > * {
+  flex-shrink: 0;
+}
+
+.mug {
+  width: 29.5833vw;
+}
+
+.whistle {
+  width: 29.0451vw;
+}
+
+.flashlight {
+  width: 28.2813vw;
+}
+
+.camera {
+  width: 28.4028vw;
+}
+
+.balls,
+.swing {
+  flex: 0 0 calc(50% - 0.3472vw);
+}
+
+.balls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  aspect-ratio: 1430 / 1800;
+  overflow: hidden;
+  padding: 1.0632vw 0.398vw 1.127vw 0.7501vw;
+  background-color: #f1b820;
+}
+
+.ball {
+  width: 19.7186vw;
+  margin: -1.0417vw;
+  flex-shrink: 0;
+}
+
+.ball-2 {
+  align-self: flex-end;
+}
+
+@media (max-width: 700px) {
+  .wide-art {
+    display: none;
+  }
+
+  .phone-art {
+    display: block;
+  }
+
+  body,
+  .intro,
+  main,
+  .row {
+    gap: 12px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .title {
+    height: 32vw;
+    gap: 10.0373vw;
+  }
+
+  .title img {
+    width: 52.6744vw;
+    transform: translateX(-0.93vw);
+  }
+
+  .title .wide-word,
+  .camera {
+    display: none;
+  }
+
+  .equipment {
+    height: 80vw;
+    gap: 0.3741vw;
+  }
+
+  .equipment .card {
+    transform: translateX(2.897vw);
+  }
+
+  .mug {
+    width: 56.276vw;
+  }
+
+  .whistle {
+    width: 55.2477vw;
+  }
+
+  .flashlight {
+    width: 53.7883vw;
+  }
+
+  .balls,
+  .swing {
+    flex: auto;
+  }
+
+  .balls {
+    aspect-ratio: 375 / 472;
+    padding: 2.139vw 0.821vw 2.27vw 1.511vw;
+  }
+
+  .ball {
+    width: 39.711vw;
+    margin: -2.0975vw;
+  }
+}
