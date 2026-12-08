@@ -3,7 +3,9 @@
 }
 
 body,
-h1 {
+h1,
+h2,
+p {
   margin: 0;
 }
 
@@ -26,8 +28,7 @@ img,
 }
 
 picture img,
-.artwork,
-.ball img {
+.artwork {
   width: 100%;
 }
 
@@ -35,7 +36,8 @@ picture img,
   height: auto;
 }
 
-.phone-art {
+.phone-art,
+.tablet-art {
   display: none;
 }
 
@@ -54,17 +56,134 @@ picture img,
 
 .forest,
 .zipline,
-.swing,
-.bonfire {
+.swing {
   background-color: #1a7bfe;
+}
+
+.forest {
+  position: relative;
+}
+
+.hero-note,
+.pencil-label,
+.list-heading p {
+  font-family: Helvetica, Arial, sans-serif;
+  line-height: 0.9;
+}
+
+.hero-note {
+  position: absolute;
+  top: 60.1523%;
+  left: 74.4792%;
+  color: white;
+  font-size: 1.5625vw;
+  font-weight: bold;
+}
+
+.tree {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: tree-sway 5.2s ease-in-out infinite;
+}
+
+.tree:nth-child(even) {
+  animation-delay: -1.5s;
+  animation-direction: reverse;
+}
+
+.bird {
+  transform-box: view-box;
+  animation: bird-drop 1.65s both;
+}
+
+.bird-yellow {
+  animation-delay: 0.24s;
+}
+
+.bird-orange {
+  animation-delay: 0.48s;
+}
+
+.bird-sway {
+  transform-box: view-box;
+  transform-origin: 15.25% 0;
+  animation: bird-sway 3.8s ease-in-out 1.65s infinite;
+}
+
+.bird-yellow .bird-sway {
+  transform-origin: 66.11% 0;
+  animation-delay: 1.89s;
+}
+
+.bird-orange .bird-sway {
+  transform-origin: 87.36% 0;
+  animation-delay: 2.13s;
+}
+
+.girl-arm {
+  transform-box: view-box;
+  transform-origin: 35.4% 87%;
+  animation: wave 4.2s ease-in-out infinite;
+}
+
+.belt {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.belt-track,
+.belt-group {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex: none;
+}
+
+.belt-track {
+  animation: belt-left 20s linear infinite;
 }
 
 .travelers {
   background-color: #f1b820;
 }
 
+.travelers .belt-track {
+  animation: belt-right 19s linear infinite;
+}
+
+.traveler-slot {
+  width: 11.7764vw;
+}
+
+.traveler-leg {
+  transform-box: fill-box;
+  transform-origin: left top;
+  animation: step 0.65s ease-in-out infinite;
+}
+
+.leg-back {
+  transform-origin: right top;
+  animation-delay: -0.325s;
+}
+
 .portrait {
   flex: 1;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.portrait-face {
+  transform-box: view-box;
+  animation: peek-loop 5.2s ease-in-out infinite backwards;
+}
+
+.portrait-two .portrait-face {
+  animation-delay: 0.4s;
+}
+
+.portrait-three .portrait-face {
+  animation-delay: 0.8s;
 }
 
 .portrait-one,
@@ -81,12 +200,32 @@ picture img,
   background-color: #fd4403;
 }
 
+.eye-pupil {
+  transform-box: fill-box;
+  animation: glance 3.2s ease-in-out infinite;
+}
+
+.portrait-two .eye-pupil {
+  animation-delay: -0.6s;
+}
+
+.portrait-three .eye-pupil,
+.swing-person .eye-pupil {
+  animation-delay: -1.1s;
+}
+
+.zipline-boy {
+  transform-box: view-box;
+  animation: ride 6.5s linear infinite;
+}
+
 .pencils,
 .camp-map {
   background-color: #87d433;
 }
 
 .pencils {
+  position: relative;
   flex: 144 1 0;
 }
 
@@ -94,31 +233,195 @@ picture img,
   flex: 142 1 0;
 }
 
-.title,
-.equipment {
+.pencil {
+  transform-box: view-box;
+  transition: transform 0.28s ease-out;
+}
+
+.pencil-label {
+  position: absolute;
+  top: 96.1973%;
+  left: 30.4861%;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  width: 40.0694%;
+  color: rgb(255 255 255 / 50%);
+  font-size: 1.1111vw;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.pencil-button {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  left: 24.3%;
+  width: 10.5%;
+  height: 39%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pencil-button-pink {
+  left: 34.8%;
+}
+
+.pencil-button-orange {
+  left: 45.3%;
+}
+
+.pencil-button-blue {
+  left: 55.8%;
+}
+
+.pencil-button-red {
+  left: 66.3%;
+}
+
+.pencil-button:focus-visible {
+  outline: 2px solid #472f15;
+  outline-offset: -2px;
+}
+
+.pencil-button-yellow:is(:hover, :focus-visible) ~ .artwork .pencil-yellow,
+.pencil-button-pink:is(:hover, :focus-visible) ~ .artwork .pencil-pink,
+.pencil-button-orange:is(:hover, :focus-visible) ~ .artwork .pencil-orange,
+.pencil-button-blue:is(:hover, :focus-visible) ~ .artwork .pencil-blue,
+.pencil-button-red:is(:hover, :focus-visible) ~ .artwork .pencil-red {
+  transform: translateY(-8%);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .title {
   height: 10.9375vw;
+}
+
+.title .belt-track {
+  margin-left: -12.7vw;
+  animation: title-slide 17s linear infinite;
+}
+
+.title .belt-group {
   gap: 3.4722vw;
+  padding-right: 3.4722vw;
+  animation: colors 16s linear infinite;
 }
 
 .title img {
   width: 18.0039vw;
-  flex-shrink: 0;
+  flex: none;
+}
+
+.map-flag {
+  transform-box: fill-box;
+  transform-origin: left 58%;
+  animation: flag-sway 2.9s ease-in-out infinite;
+  transition: scale 0.25s ease-out;
+}
+
+.map-flag-fire {
+  animation-delay: -0.7s;
+}
+
+.map-flag-tennis {
+  animation-delay: -1.4s;
+}
+
+.map-flag-tent {
+  animation-duration: 2.1s;
+}
+
+.map-flag-concert {
+  transform-origin: center top;
+  animation: banner-wave 3.6s ease-in-out infinite;
+}
+
+@media (hover: hover) {
+  .map-flag:hover {
+    scale: 1.06;
+  }
+}
+
+.swimmer {
+  transform-box: fill-box;
+  animation: swim 3.4s ease-in-out infinite;
+}
+
+.swimmer-2 {
+  animation-delay: -1.2s;
+  animation-direction: reverse;
+}
+
+.swimmer-3 {
+  animation-delay: -2s;
+}
+
+.swimmer-arm {
+  transform-box: fill-box;
+  transform-origin: 58% 87%;
+  animation: swim-stroke 1.12s ease-in-out infinite;
+}
+
+.swimmer-2 .swimmer-arm {
+  animation-delay: -0.38s;
+}
+
+.swimmer-3 .swimmer-arm {
+  animation-delay: -0.75s;
+}
+
+.supply-list {
+  position: relative;
+  height: 51.3889vw;
+  overflow: clip;
+}
+
+.list-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6.8056vw;
+}
+
+.list-heading h2 {
+  width: 35.191vw;
+}
+
+.list-heading p {
+  margin-top: 0.8333vw;
+  font-size: 1.5625vw;
+  text-align: center;
 }
 
 .equipment {
-  height: 41.875vw;
-  gap: 0.0694vw;
+  position: absolute;
+  inset: 18.2vw 0 auto;
+  height: 30vw;
 }
 
-.equipment > * {
-  flex-shrink: 0;
+.equipment .belt-track {
+  margin-left: -7.743vw;
+}
+
+.equipment .belt-group {
+  gap: 0.0694vw;
+  padding-right: 0.0694vw;
+}
+
+.card {
+  flex: none;
 }
 
 .mug {
@@ -137,30 +440,417 @@ picture img,
   width: 28.4028vw;
 }
 
+.card-object {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rock 2.6s ease-in-out infinite;
+}
+
+.whistle .card-object {
+  animation-delay: -0.5s;
+}
+
+.flashlight .card-object {
+  animation-delay: -1s;
+}
+
+.camera .card-object {
+  animation-delay: -1.5s;
+}
+
 .balls,
 .swing {
   flex: 0 0 calc(50% - 0.3472vw);
 }
 
 .balls {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
+  position: relative;
   aspect-ratio: 1430 / 1800;
   overflow: hidden;
-  padding: 1.0632vw 0.398vw 1.127vw 0.7501vw;
   background-color: #f1b820;
 }
 
 .ball {
-  width: 19.7186vw;
-  margin: -1.0417vw;
-  flex-shrink: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 53%;
+  transform: translate(-50%, -50%);
+  animation: ball-approach 2.35s ease-in infinite;
 }
 
-.ball-2 {
-  align-self: flex-end;
+.swing-motion {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: swing 3.1s ease-in-out infinite;
+}
+
+.bracelet-pull,
+.bracelet-ribbons {
+  transform-box: view-box;
+  animation: pull 3.4s ease-in-out infinite;
+}
+
+.bracelet-ribbons {
+  transform-box: fill-box;
+  transform-origin: 53% 16%;
+  animation-name: tug;
+}
+
+.bracelet-message {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reveal-message 6.8s ease-in-out infinite both;
+}
+
+.message-reply {
+  animation-delay: 0.95s;
+}
+
+.bracelet-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 8s linear infinite;
+}
+
+.star-2,
+.star-4 {
+  animation-direction: reverse;
+  animation-duration: 6s;
+}
+
+@supports (timeline-trigger: --visible view()) and (animation-trigger: --visible play pause) {
+  .forest,
+  .travelers,
+  .portrait,
+  .zipline,
+  .title,
+  .equipment,
+  .camp-map,
+  .balls,
+  .swing,
+  .bracelet {
+    timeline-trigger: --visible view() entry 15% exit 100%;
+  }
+
+  .tree,
+  .bird,
+  .bird-sway,
+  .girl-arm,
+  .belt-track,
+  .traveler-leg,
+  .portrait-face,
+  .zipline-boy,
+  .title .belt-group,
+  .card-object,
+  .eye-pupil,
+  .map-flag,
+  .swimmer,
+  .swimmer-arm,
+  .ball,
+  .swing-motion,
+  .bracelet-pull,
+  .bracelet-ribbons,
+  .bracelet-message,
+  .bracelet-star {
+    animation-trigger: --visible play pause;
+  }
+}
+
+@keyframes tree-sway {
+  0%, 100% {
+    transform: rotate(-1.3deg);
+  }
+
+  50% {
+    transform: rotate(1.3deg);
+  }
+}
+
+@keyframes bird-sway {
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(-3deg);
+  }
+
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes bird-drop {
+  0% {
+    transform: translateY(-100%);
+    animation-timing-function: ease-in;
+  }
+
+  60% {
+    transform: translateY(3%);
+    animation-timing-function: ease-out;
+  }
+
+  78% {
+    transform: translateY(-2%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave {
+  0%, 45%, 100% {
+    transform: rotate(0);
+  }
+
+  12%, 32% {
+    transform: rotate(-12deg);
+  }
+
+  22%, 41% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes belt-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes title-slide {
+  to {
+    transform: translateX(-33.333333%);
+  }
+}
+
+@keyframes belt-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes step {
+  0%, 100% {
+    transform: rotate(-14deg);
+  }
+
+  50% {
+    transform: rotate(17deg);
+  }
+}
+
+@keyframes peek-loop {
+  0%, 10%, 90%, 100% {
+    transform: translateY(88%);
+  }
+
+  30%, 64% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes ride {
+  from {
+    transform: translate(-39%, -2.55%);
+  }
+
+  to {
+    transform: translate(113%, 7.4%);
+  }
+}
+
+@keyframes colors {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes rock {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes glance {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+
+  24%, 38% {
+    transform: translate(9%, -4%);
+  }
+
+  66%, 76% {
+    transform: translate(-8%, 4%);
+  }
+}
+
+@keyframes flag-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes banner-wave {
+  0%, 100% {
+    transform: scaleY(0.96);
+  }
+
+  50% {
+    transform: scaleY(1.07);
+  }
+}
+
+@keyframes swim {
+  0%, 100% {
+    transform: translate(-15%, 0);
+  }
+
+  50% {
+    transform: translate(19%, -6%);
+  }
+}
+
+@keyframes swim-phone {
+  0%, 100% {
+    transform: translate(-4%, -13%);
+  }
+
+  50% {
+    transform: translate(4%, 13%);
+  }
+}
+
+@keyframes swim-stroke {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes ball-approach {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.13);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  45% {
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+
+  86%, 94% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(4.65);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(5.2);
+  }
+}
+
+@keyframes reveal-message {
+  0%, 7%, 100% {
+    opacity: 0;
+    transform: translateY(12%) scale(0.9);
+  }
+
+  17%, 81% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes swing {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes pull {
+  0%, 18%, 56%, 100% {
+    transform: translate(0, 0);
+  }
+
+  30% {
+    transform: translate(1.5%, -2.4%);
+  }
+
+  42% {
+    transform: translate(0.8%, -1.2%);
+  }
+}
+
+@keyframes tug {
+  0%, 18%, 56%, 100% {
+    transform: rotate(0);
+  }
+
+  30% {
+    transform: rotate(7deg);
+  }
+
+  42% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1023px) {
+  .wide-art {
+    display: none;
+  }
+
+  .tablet-art,
+  .traveler-slot .wide-art {
+    display: block;
+  }
+
+  .hero-note {
+    top: 60.2792%;
+    left: 71.7448%;
+    font-size: 1.8229vw;
+  }
+
+  .list-heading p {
+    font-size: 1.8229vw;
+  }
 }
 
 @media (max-width: 700px) {
@@ -183,28 +873,121 @@ picture img,
     flex-direction: column;
   }
 
+  .hero-note {
+    top: 66.9951%;
+    left: 46.6667%;
+    font-size: 4.8vw;
+  }
+
+  .bird-sway {
+    transform-origin: 7.86% 0;
+  }
+
+  .bird-yellow .bird-sway {
+    transform-origin: 77.55% 0;
+  }
+
+  .bird-orange .bird-sway {
+    transform-origin: 58.44% 0;
+  }
+
+  .girl-arm {
+    transform-origin: 22% 69.3%;
+  }
+
+  .traveler-slot {
+    width: 46.8357vw;
+  }
+
+  .traveler-slot:nth-child(n + 4) {
+    display: none;
+  }
+
+  .travelers .belt-track {
+    animation-duration: 11s;
+  }
+
+  .zipline-boy {
+    animation-name: ride-phone;
+    animation-duration: 4.2s;
+  }
+
   .title {
     height: 32vw;
+  }
+
+  .pencil-button {
+    top: 10%;
+    left: 21.6%;
+    width: 11.55%;
+    height: 44%;
+  }
+
+  .pencil-button-pink {
+    left: 33.15%;
+  }
+
+  .pencil-button-orange {
+    left: 44.7%;
+  }
+
+  .pencil-button-blue {
+    left: 56.25%;
+  }
+
+  .pencil-button-red {
+    left: 67.8%;
+  }
+
+  .pencil-label {
+    top: 95.625%;
+    left: 28.176%;
+    width: 44.2773%;
+    font-size: 2.4507vw;
+  }
+
+  .title .belt-track {
+    margin-left: -102.7vw;
+  }
+
+  .title .belt-group {
     gap: 10.0373vw;
+    padding-right: 10.0373vw;
   }
 
   .title img {
     width: 52.6744vw;
-    transform: translateX(-0.93vw);
   }
 
-  .title .wide-word,
-  .camera {
-    display: none;
+  .supply-list {
+    height: 136.8vw;
+  }
+
+  .list-heading {
+    padding-top: 23.9867vw;
+  }
+
+  .list-heading h2 {
+    width: 91.2vw;
+  }
+
+  .list-heading p {
+    margin-top: 3.2vw;
+    font-size: 3.7333vw;
   }
 
   .equipment {
-    height: 80vw;
-    gap: 0.3741vw;
+    top: 59.25vw;
+    height: 56.5vw;
   }
 
-  .equipment .card {
-    transform: translateX(2.897vw);
+  .equipment .belt-track {
+    margin-left: -33.75vw;
+  }
+
+  .equipment .belt-group {
+    gap: 0.3741vw;
+    padding-right: 0.3741vw;
   }
 
   .mug {
@@ -219,18 +1002,88 @@ picture img,
     width: 53.7883vw;
   }
 
+  .camera {
+    width: 54vw;
+  }
+
   .balls,
   .swing {
     flex: auto;
   }
 
   .balls {
-    aspect-ratio: 375 / 472;
-    padding: 2.139vw 0.821vw 2.27vw 1.511vw;
+    aspect-ratio: 375 / 472.028;
   }
 
   .ball {
-    width: 39.711vw;
-    margin: -2.0975vw;
+    width: 42%;
   }
+
+  .map-flag-tennis {
+    transform-origin: right 69%;
+  }
+
+  .swimmer {
+    animation-name: swim-phone;
+  }
+
+  .swimmer-arm {
+    transform-origin: 60% 76%;
+  }
+
+  .bracelet-pull {
+    animation-name: pull-phone;
+  }
+
+  .bracelet-ribbons {
+    transform-origin: 30% 3%;
+  }
+}
+
+@keyframes ride-phone {
+  from {
+    transform: translate(-54%, -1.15%);
+  }
+
+  to {
+    transform: translate(126%, 2.68%);
+  }
+}
+
+@keyframes pull-phone {
+  0%, 18%, 56%, 100% {
+    transform: translate(0, 0);
+  }
+
+  30% {
+    transform: translate(-1.3%, -2.5%);
+  }
+
+  42% {
+    transform: translate(-0.5%, -1.4%);
+  }
+}
+
+@media (hover: none) {
+  .pencil-button-yellow:is(:focus, :active) ~ .artwork .pencil-yellow,
+  .pencil-button-pink:is(:focus, :active) ~ .artwork .pencil-pink,
+  .pencil-button-orange:is(:focus, :active) ~ .artwork .pencil-orange,
+  .pencil-button-blue:is(:focus, :active) ~ .artwork .pencil-blue,
+  .pencil-button-red:is(:focus, :active) ~ .artwork .pencil-red {
+    transform: translateY(-8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    animation-trigger: none !important;
+    timeline-trigger: none !important;
+    transition: none !important;
+  }
+
+  .equipment {
+    overflow-x: auto;
+  }
+
 }
