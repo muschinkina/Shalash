@@ -1,0 +1,224 @@
+@font-face {
+  font-family: "Shalash-Paper";
+  src: url("fonts/Shalash-Paper.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --gap: 0.6944vw;
+  --blue: #1a7bfe;
+  --pink: #ff5175;
+  --yellow: #f1b820;
+  --green: #87d433;
+}
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+body { background: white; }
+body, .intro, main { display: flex; flex-direction: column; gap: var(--gap); }
+picture, img, object { display: block; }
+img, object { width: 100%; height: auto; }
+.row { display: flex; gap: var(--gap); }
+.row > * { min-width: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.paper-type { font-family: "Shalash-Paper", Arial, sans-serif; font-weight: 400; }
+
+.forest, .zipline, .swing { background: var(--blue); }
+.forest { position: relative; }
+.hero-note {
+  position: absolute;
+  top: 60.1523%; left: 74.4792%;
+  font: 700 1.5625vw/1.08 Helvetica, Arial, sans-serif;
+  color: white;
+}
+
+.belt { overflow: hidden; display: flex; align-items: center; }
+.belt-track, .belt-group { display: flex; align-items: center; width: max-content; flex: none; }
+.belt-track { animation: belt-left 20s linear infinite; }
+.travelers { background: var(--yellow); }
+.travelers .belt-track { animation: belt-right 19s linear infinite; }
+.traveler-slot { flex: none; width: 11.7764vw; }
+.title { height: 10.9375vw; }
+.title .belt-track { margin-left: -12.7vw; animation: title-slide 17s linear infinite; }
+.title .belt-group { gap: 3.4722vw; padding-right: 3.4722vw; }
+.title-word { width: 18.0039vw; height: auto; display: block; flex: none; }
+.title-word text { animation: project-colors 10s steps(1, end) infinite; }
+.title-word:nth-child(2) text { animation-delay: -2s; }
+.title-word:nth-child(3) text { animation-delay: -4s; }
+.title-word:nth-child(4) text { animation-delay: -6s; }
+.title-word:nth-child(5) text { animation-delay: -8s; }
+
+.portrait { flex: 1; overflow: hidden; }
+.portrait-one, .paper, .bracelet { background: var(--pink); }
+.portrait-two { background: #1ac527; }
+.portrait-three { background: #fd4403; }
+.pencils, .camp-map { background: var(--green); }
+.pencils { position: relative; flex: 144 1 0; overflow: hidden; }
+.paper { flex: 142 1 0; overflow: hidden; }
+.pencil { position: absolute; inset: 0; transition: transform .28s ease-out; }
+.pencil-box { position: relative; }
+.pencil-label {
+  position: absolute; top: 96.1973%; left: 30.4861%; width: 40.0694%;
+  display: flex; justify-content: space-between;
+  font: 400 1.1111vw/1.08 "Shalash-Paper", Helvetica, Arial, sans-serif;
+  color: rgb(255 255 255 / 50%); pointer-events: none;
+}
+.pencil-label span:first-child { font-family: Helvetica, Arial, sans-serif; font-weight: 700; }
+.pencil-button {
+  position: absolute; z-index: 2;
+  top: 16%; left: 24.3%; width: 10.5%; height: 39%;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.pencil-button-pink { left: 34.8%; }
+.pencil-button-orange { left: 45.3%; }
+.pencil-button-blue { left: 55.8%; }
+.pencil-button-red { left: 66.3%; }
+.pencil-button:focus-visible { outline: 2px solid #472f15; outline-offset: -2px; }
+.pencil-button-yellow:is(:hover, :focus-visible, :active) ~ .pencil-yellow,
+.pencil-button-pink:is(:hover, :focus-visible, :active) ~ .pencil-pink,
+.pencil-button-orange:is(:hover, :focus-visible, :active) ~ .pencil-orange,
+.pencil-button-blue:is(:hover, :focus-visible, :active) ~ .pencil-blue,
+.pencil-button-red:is(:hover, :focus-visible, :active) ~ .pencil-red { transform: translateY(-8%); }
+
+.tablet-art, .phone-art { display: none; }
+.map-art.wide-art { aspect-ratio: 2880 / 1500; }
+.map-art.tablet-art { aspect-ratio: 768 / 400; }
+.map-art.phone-art { aspect-ratio: 375 / 812; }
+.supply-list { position: relative; height: 38.923611vw; overflow: hidden; }
+.equipment { position: absolute; inset: 0; }
+.equipment .belt-track { margin-left: -7.743056vw; }
+.equipment .belt-group { gap: .0694vw; padding-right: .0694vw; }
+.card { flex: none; }
+.mug { width: 29.5833vw; }
+.whistle { width: 29.0451vw; }
+.flashlight { width: 28.2813vw; }
+.camera { width: 28.4028vw; }
+.balls, .swing { flex: 0 0 calc(50% - var(--gap) / 2); }
+.balls { position: relative; aspect-ratio: 1430 / 1800; overflow: hidden; background: var(--yellow); }
+.ball { position: absolute; bottom: 4%; left: 50%; width: 53%; transform: translateX(-50%); animation: ball-bounce 1.7s infinite; }
+.credits { background: white; }
+
+@keyframes belt-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes belt-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes title-slide {
+  to {
+    transform: translateX(-33.333333%);
+  }
+}
+
+@keyframes project-colors {
+  0%, 100% { fill: #FF5175; }
+  20% { fill: #F1B820; }
+  40% { fill: #F3741F; }
+  60% { fill: #87D433; }
+  80% { fill: #1A7BFE; }
+}
+
+@keyframes ball-bounce {
+  0% {
+    transform: translate(-50%, 0);
+    animation-timing-function: cubic-bezier(.18, .65, .35, 1);
+  }
+  50% {
+    transform: translate(-50%, -90%);
+    animation-timing-function: cubic-bezier(.55, 0, .82, .45);
+  }
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1023px) {
+  .wide-art { display: none; }
+  .tablet-art { display: block; }
+  .hero-note { top: 60.2792%; left: 71.7448%; font-size: 1.8229vw; }
+  .supply-list { height: 34.505208vw; }
+}
+
+@media (max-width: 700px) {
+  :root { --gap: 12px; }
+  .wide-art { display: none; }
+  .phone-art { display: block; }
+  .row { flex-direction: column; }
+  .pencils, .paper { flex: none; width: 100%; }
+  .hero-note { top: 66.9951%; left: 46.6667%; font-size: 4.8vw; }
+  .traveler-slot { width: 46.8357vw; }
+  .traveler-slot:nth-child(n + 4) { display: none; }
+  .travelers .belt-track { animation-duration: 11s; }
+  .title { height: 32vw; }
+  .title .belt-track { margin-left: -102.7vw; }
+  .title .belt-group { gap: 10.0373vw; padding-right: 10.0373vw; }
+  .title-word { width: 52.6744vw; }
+  .pencil-button { top: 10%; left: 21.6%; width: 11.55%; height: 44%; }
+  .pencil-button-pink { left: 33.15%; }
+  .pencil-button-orange { left: 44.7%; }
+  .pencil-button-blue { left: 56.25%; }
+  .pencil-button-red { left: 67.8%; }
+  .pencil-label { top: 95.625%; left: 28.176%; width: 44.2773%; font-size: 2.4507vw; }
+  .supply-list { height: 81.333333vw; }
+  .equipment .belt-track { margin-left: -33.9757vw; }
+  .equipment .belt-group { gap: .132063vw; padding-right: .132063vw; }
+  .mug { width: 56.259037vw; }
+  .whistle { width: 55.235545vw; }
+  .flashlight { width: 53.782847vw; }
+  .camera { width: 54.013958vw; }
+  .balls, .swing { flex: auto; }
+  .balls { aspect-ratio: 375 / 472.028; }
+  .ball { width: 42%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .equipment { overflow-x: auto; }
+  .equipment .belt-track { margin-left: 0; }
+  .equipment .belt-group[aria-hidden="true"] { display: none; }
+}
+
+.forest, .travelers, main > section, main > .title, footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--section-height, 50vw);
+}
+.forest { --section-height: 41.0417vw; }
+.travelers { --section-height: 11.9444vw; }
+.portraits { --section-height: 34.0278vw; }
+.zipline { --section-height: 32.5347vw; }
+.crafts { --section-height: 51.5625vw; }
+.title { --section-height: 10.9375vw; }
+.camp-map { --section-height: 52.0833vw; }
+.supply-list { --section-height: 38.923611vw; }
+.games { --section-height: 62.5vw; }
+.bracelet { --section-height: 50.9722vw; }
+.credits { --section-height: 10.9375vw; }
+@media (min-width: 701px) and (max-width: 1023px) {
+  .supply-list { --section-height: 34.505208vw; }
+}
+@media (max-width: 700px) {
+  .forest, .camp-map, .bracelet { --section-height: 216.5333vw; }
+  .travelers { --section-height: 57.0667vw; }
+  .portraits { --section-height: calc(310.5624vw + 24px); }
+  .zipline { --section-height: 115.4667vw; }
+  .crafts { --section-height: calc(206.25vw + 12px); }
+  .title { --section-height: 32vw; }
+  .supply-list { --section-height: 81.333333vw; }
+  .games { --section-height: calc(274.4075vw + 12px); }
+  .credits { --section-height: 29.8667vw; }
+}
